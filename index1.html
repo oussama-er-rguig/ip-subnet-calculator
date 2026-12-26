@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional IPv4 Subnet Calculator with CIDR, binary details, network information and quick examples.">
+    <title>IP Subnet Calculator | Oussama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="../index1.html" class="logo">
+                <span class="logo-icon">IP</span>
+                <span>NetworkTools</span>
+            </a>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch theme">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+
+                <a href="../index1.html" class="back-link">
+                    ← Portfolio
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="hero-tag">NETWORKING TOOL</span>
+            <h1>IP Subnet <span>Calculator</span></h1>
+            <p>
+                Calculate IPv4 subnet information quickly and easily.
+                Explore network addresses, subnet masks, host ranges
+                and binary representations.
+            </p>
+        </section>
+
+        <section class="calculator-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Subnet Calculator</h2>
+                    <p>Enter an IPv4 address and CIDR prefix.</p>
+                </div>
+                <div class="calculator-icon">⌘</div>
+            </div>
+
+            <form id="calculatorForm">
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label for="ipAddress">IPv4 Address</label>
+                        <input
+                            type="text"
+                            id="ipAddress"
+                            placeholder="192.168.1.10"
+                            value="192.168.1.10"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required
+                        >
+                        <small>Example: 192.168.1.10</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cidrPrefix">CIDR Prefix</label>
+                        <input
+                            type="number"
+                            id="cidrPrefix"
+                            min="0"
+                            max="32"
+                            value="24"
+                            required
+                        >
+                        <small>Enter a value between 0 and 32.</small>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">
+                        Calculate Subnet <span>→</span>
+                    </button>
+                </div>
+
+                <p id="errorMessage" class="error-message" role="alert"></p>
+            </form>
+
+            <div class="examples-section">
+                <span class="examples-title">Quick Examples</span>
+                <div class="examples-list">
+                    <button class="example-btn" type="button" data-ip="192.168.1.10" data-cidr="24">
+                        192.168.1.10 /24
+                    </button>
+                    <button class="example-btn" type="button" data-ip="10.0.0.5" data-cidr="8">
+                        10.0.0.5 /8
+                    </button>
+                    <button class="example-btn" type="button" data-ip="172.16.5.10" data-cidr="16">
+                        172.16.5.10 /16
+                    </button>
+                    <button class="example-btn" type="button" data-ip="192.168.1.130" data-cidr="26">
+                        192.168.1.130 /26
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultsSection" class="results-section">
+
+            <div class="results-heading">
+                <div>
+                    <span class="hero-tag">CALCULATION RESULTS</span>
+                    <h2>Subnet Information</h2>
+                </div>
+
+                <button id="copyButton" class="copy-btn" type="button" disabled>
+                    <span>▣</span> Copy Results
+                </button>
+            </div>
+
+            <div class="results-grid">
+
+                <article class="result-card">
+                    <span class="result-label">Network Address</span>
+                    <strong id="resultNetwork">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">Broadcast Address</span>
+                    <strong id="resultBroadcast">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">Subnet Mask</span>
+                    <strong id="resultMask">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">Wildcard Mask</span>
+                    <strong id="resultWildcard">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">First Usable IP</span>
+                    <strong id="resultFirstUsable">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">Last Usable IP</span>
+                    <strong id="resultLastUsable">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">Total IP Addresses</span>
+                    <strong id="resultTotalIPs">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">Usable Hosts</span>
+                    <strong id="resultUsableHosts">-</strong>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-label">CIDR Prefix</span>
+                    <strong id="resultCidr">-</strong>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="details-heading">
+                <div>
+                    <span class="hero-tag">ADVANCED INFORMATION</span>
+                    <h2>Subnet Details</h2>
+                    <p>Explore the binary representation of your network.</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+
+                <article class="detail-card">
+                    <span class="detail-label">IP Address (Binary)</span>
+                    <code id="binaryIP">-</code>
+                </article>
+
+                <article class="detail-card">
+                    <span class="detail-label">Subnet Mask (Binary)</span>
+                    <code id="binaryMask">-</code>
+                </article>
+
+                <article class="detail-card">
+                    <span class="detail-label">Network Address (Binary)</span>
+                    <code id="binaryNetwork">-</code>
+                </article>
+
+                <article class="detail-card">
+                    <span class="detail-label">Broadcast Address (Binary)</span>
+                    <code id="binaryBroadcast">-</code>
+                </article>
+
+            </div>
+
+            <div class="network-summary">
+                <div>
+                    <span>Network Class</span>
+                    <strong id="networkClass">-</strong>
+                </div>
+                <div>
+                    <span>Address Type</span>
+                    <strong id="addressType">-</strong>
+                </div>
+                <div>
+                    <span>Host Bits</span>
+                    <strong id="hostBits">-</strong>
+                </div>
+                <div>
+                    <span>Network Bits</span>
+                    <strong id="networkBits">-</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2>What is Subnetting?</h2>
+            <p>
+                Subnetting is the process of dividing a large network
+                into smaller networks called subnets. It helps improve
+                network organization, security, and IP address management.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <p>Designed and developed by <strong>Oussama</strong></p>
+            <span>IP Subnet Calculator · 2026</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
